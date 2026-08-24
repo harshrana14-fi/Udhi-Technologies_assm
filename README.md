@@ -6,7 +6,7 @@ Udhi Technologies Frontend Developer Intern assignment.
 ## Running locally
 
 ```bash
-npm install
+npm i
 npm run dev
 ```
 
@@ -20,5 +20,5 @@ Open http://localhost:3000.
   Topics are sorted by what needs attention first, making the next action clear.
   
 2. **AI tools used:** 
-  I used Claude for the basic code structure and GitHub Copilot to find bugs, improve the implementation, and help complete the remaining details.
-  Two issue I caught was uneven card spacing caused by the initial layout and the background theme(I need something that looks clean and good) ; I simplified the theme(going with minimalist look) and restored equal-height grid rows.
+  I used Claude for the basic code structure and GitHub Copilot to fix bugs, improve the implementation.
+  Two issue I caught was uneven card spacing and the color fill of progress bar(Claude uses same color ie. green with progress % for each progress bar, which is looking very bad, So I simplified the color fill code of progress bar and then restored equal-height grid rows.
