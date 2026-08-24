@@ -18,7 +18,6 @@ export type ProgressData = {
   topics: Topic[];
 };
 
-// Data reproduced exactly as supplied in the assignment brief.
 export const progressData: ProgressData = {
   student: {
     name: "Priya",

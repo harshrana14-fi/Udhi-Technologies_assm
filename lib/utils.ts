@@ -7,11 +7,6 @@ export type TopicStatus =
   | "solid"
   | "mastered";
 
-/**
- * Mastery bands. Chosen to separate "actively failing" (critical) from
- * "on the way but not exam-ready" (needs-work) from "would pass today" (solid/mastered).
- * Not-started is its own status, never a 0% mastery topic.
- */
 export function getStatus(topic: Topic): TopicStatus {
   if (topic.questionsAttempted === 0 && topic.lastStudied === null) {
     return "not-started";
@@ -30,9 +25,6 @@ export const STATUS_LABEL: Record<TopicStatus, string> = {
   mastered: "Mastered",
 };
 
-/**
- * How many whole days between two dates (UTC-safe, ignores time of day).
- */
 function daysBetween(a: Date, b: Date): number {
   const MS_PER_DAY = 1000 * 60 * 60 * 24;
   const utcA = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
@@ -43,12 +35,6 @@ function daysBetween(a: Date, b: Date): number {
 export function daysUntilExam(examDate: string, today: Date = new Date()): number {
   return daysBetween(today, new Date(examDate));
 }
-
-/**
- * Human relative-time string for lastStudied, e.g. "3 days ago", "2 weeks ago".
- * Returns null for topics that have never been studied so callers can render
- * a dedicated "not started" state instead.
- */
 export function relativeLastStudied(
   lastStudied: string | null,
   today: Date = new Date()
@@ -64,14 +50,6 @@ export function relativeLastStudied(
   return `${months} month${months > 1 ? "s" : ""} ago`;
 }
 
-/**
- * Priority order for "what to work on next":
- * 1. Critical topics (already struggling) — knowledge decays, these lose more the longer they sit.
- * 2. Not-started topics — no foothold at all yet.
- * 3. Needs-work topics — closer to solid, less urgent than the above.
- * 4. Solid, then mastered.
- * Ties within a tier break on staleness: whichever was studied longest ago goes first.
- */
 const TIER_ORDER: Record<TopicStatus, number> = {
   critical: 0,
   "not-started": 1,
@@ -83,7 +61,6 @@ const TIER_ORDER: Record<TopicStatus, number> = {
 export function priorityScore(topic: Topic, today: Date = new Date()): number {
   const status = getStatus(topic);
   const staleness = topic.lastStudied ? daysBetween(new Date(topic.lastStudied), today) : 9999;
-  // Lower score = higher priority. Tier dominates; staleness (negated) breaks ties within a tier.
   return TIER_ORDER[status] * 100000 - staleness;
 }
 
